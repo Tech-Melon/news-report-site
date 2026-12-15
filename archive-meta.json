@@ -5094,5 +5094,13 @@
     "badge": "早报",
     "slug": "2026-12-15-morning.html",
     "has_audio": false
+  },
+  {
+    "url": "/archive/2026-12-15-evening.html",
+    "title": "2026年12月15日 🌙 晚报",
+    "date": "2026-12-15T20:20:52.064258",
+    "badge": "晚报",
+    "slug": "2026-12-15-evening.html",
+    "has_audio": true
   }
 ]
