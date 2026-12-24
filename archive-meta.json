@@ -5310,5 +5310,13 @@
     "badge": "午报",
     "slug": "2026-12-24-noon.html",
     "has_audio": true
+  },
+  {
+    "url": "/archive/2026-12-24-evening.html",
+    "title": "2026年12月24日 🌙 晚报",
+    "date": "2026-12-24T20:11:45.358829",
+    "badge": "晚报",
+    "slug": "2026-12-24-evening.html",
+    "has_audio": true
   }
 ]
