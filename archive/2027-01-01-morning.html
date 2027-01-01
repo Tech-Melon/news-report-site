@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>技术瓜新闻早报 · 2027年01月01日</title>
+  <style>
+:root {
+  --bg: #0f1117;
+  --card: #1a1d27;
+  --border: #2a2d3a;
+  --text: #e2e8f0;
+  --muted: #8892a4;
+  --accent: #4f8ef7;
+  --accent2: #f7c94f;
+}
+[data-theme="light"] {
+  --bg: #f5f7fa;
+  --card: #ffffff;
+  --border: #e2e8f0;
+  --text: #1a202c;
+  --muted: #718096;
+  --accent: #3b82f6;
+  --accent2: #d97706;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+               "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  font-size: 15px;
+  line-height: 1.8;
+  padding: 16px;
+  transition: background .2s, color .2s;
+}
+.container { max-width: 720px; margin: 0 auto; }
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 0 16px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 24px;
+}
+.header-left { display: flex; align-items: center; gap: 12px; }
+.logo { font-size: 28px; line-height: 1; }
+.header-info h1 { font-size: 18px; font-weight: 700; }
+.header-info .meta { font-size: 12px; color: var(--muted); margin-top: 2px; }
+.header-links { display: flex; gap: 10px; align-items: center; }
+.header-links a {
+  font-size: 12px;
+  color: var(--muted);
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border: 1px solid var(--border);
+  border-radius: 99px;
+  transition: color .15s, border-color .15s;
+}
+.header-links a:hover { color: var(--accent); border-color: var(--accent); }
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px 24px;
+  margin-bottom: 16px;
+}
+/* 音频播放器 */
+.audio-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px 20px;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.audio-card .audio-label {
+  font-size: 13px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.audio-card audio {
+  flex: 1;
+  height: 36px;
+  accent-color: var(--accent);
+}
+.report-body { word-break: break-word; overflow-wrap: break-word; }
+.report-body b, .report-body strong { color: var(--accent2); font-weight: 600; }
+.report-body a { color: var(--accent); text-decoration: none; }
+.report-body a:hover { text-decoration: underline; }
+.report-body a.material-ref {
+  color: var(--accent);
+  font-size: 12px;
+  padding: 0 4px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  vertical-align: middle;
+  margin-left: 2px;
+}
+.report-body a.material-ref:hover { border-color: var(--accent); }
+.report-body code {
+  background: #2a2d3a; padding: 1px 6px;
+  border-radius: 4px; font-size: 13px;
+  font-family: "SF Mono", "Fira Code", monospace;
+}
+.report-body pre {
+  background: #2a2d3a; padding: 12px;
+  border-radius: 8px; overflow-x: auto;
+  font-size: 13px; margin: 8px 0;
+}
+.pagination {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin: 8px 0 24px;
+}
+.pagination a, .pagination span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 13px;
+  text-decoration: none;
+  border: 1px solid var(--border);
+  color: var(--text);
+  background: var(--card);
+  transition: border-color .15s;
+}
+.pagination a:hover { border-color: var(--accent); color: var(--accent); }
+.pagination .disabled { opacity: 0.35; pointer-events: none; }
+.pagination .archive-btn { color: var(--muted); }
+.archive-list { list-style: none; }
+.archive-list li { border-bottom: 1px solid var(--border); padding: 12px 0; }
+.archive-list li:last-child { border-bottom: none; }
+.archive-list a {
+  color: var(--text);
+  text-decoration: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.archive-list a:hover { color: var(--accent); }
+.archive-list .badge {
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 99px;
+  background: #2a2d3a;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.day-block { margin-bottom: 8px; }
+.day-label {
+  font-size: 12px;
+  color: var(--muted);
+  padding: 8px 0 4px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 4px;
+}
+footer {
+  text-align: center;
+  color: var(--muted);
+  font-size: 12px;
+  padding: 24px 0 16px;
+  border-top: 1px solid var(--border);
+  margin-top: 8px;
+}
+footer a { color: var(--accent); text-decoration: none; }
+@media (max-width: 480px) {
+  body { font-size: 14px; padding: 12px; }
+  .card { padding: 16px; }
+  .header-links { display: none; }
+}
+#theme-toggle {
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 99px;
+  padding: 4px 10px;
+  cursor: pointer;
+  font-size: 14px;
+  color: var(--muted);
+  transition: border-color .15s;
+}
+#theme-toggle:hover { border-color: var(--accent); }
+</style>
+  <script>
+    (function() {
+      var t = localStorage.getItem('theme') || 'dark';
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="header-left">
+        <a href="/" style="display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit">
+          <div class="logo">🍉</div>
+          <div class="header-info">
+            <h1>技术瓜新闻播报</h1>
+          </div>
+        </a>
+      </div>
+      
+<div class="header-links">
+  <a href="https://x.com/0xTechMelon" target="_blank">𝕏 @0xTechMelon</a>
+  <a href="https://weibo.tech-melon.top/" target="_blank">📊 监控</a>
+  <a href="/archive.html">📚 归档</a>
+  <a href="https://github.com/Tech-Melon/news-report-site" target="_blank">⭐ GitHub</a>
+  <button id="theme-toggle" onclick="toggleTheme()" title="切换主题">🌙</button>
+</div>
+
+    </header>
+    
+<div style="margin-bottom:8px">
+  <div class="meta" style="font-size:13px;color:var(--muted)">🌅 早报 · 2027年01月01日 08:10</div>
+</div>
+
+<div class="pagination">
+  <a href="/archive/2026-12-31-evening.html">← 上一篇</a>
+  <a class="archive-btn" href="/archive.html">📚 归档</a>
+  <span class="disabled">下一篇 →</span>
+</div>
+
+<div class="audio-card">
+  <span class="audio-label">🎧 语音播报</span>
+  <audio controls preload="metadata">
+    <source src="https://audio.tech-melon.top/2027-01-01-morning.mp3" type="audio/mpeg">
+  </audio>
+</div>
+<div class="card">
+  <div class="report-body"><b>📰 国内新闻早报·2027 年01 月01 日</b><br>
+<b>⏰ 统计时间：20:00-08:00</b><br>
+<br>
+<b>🔥 重磅：习近平发表二〇二七年新年贺词</b><br>
+<br>
+────────────────────<br>
+<br>
+<b>📋 详细新闻</b><br>
+<br>
+<b>🌍 国际局势</b><br>
+• <b>特朗普考虑重启对伊朗军事打击</b>：特朗普12月31日称尚未决定是否重启对伊朗大规模军事打击，但美官员透露其正考虑未来数日行动。此前一天，美国家安全委员会在海湖庄园讨论对伊下一步措施，伊朗则称已做好战争准备。 <a href="https://www.douyin.com/video/7725619695251918143">【M004】</a> <a href="https://weibo.com/detail/5382369047478345">【M008】</a> <a href="https://weibo.com/detail/5382301233709805">【M047】</a><br>
+• <b>白宫确认将加拿大汽车关税提高至35%</b>：白宫发布情况说明，确认将加拿大汽车关税提高至35%，汽车核心零部件同样加征35%从价关税；符合《美墨加协定》优惠条件的车辆及零部件，仅对非美国原产成分价值征税。加拿大总理卡尼称新关税“完全毫无道理”，违反协定义务。 <a href="https://weibo.com/detail/5382425565987002">【M029】</a> <a href="https://weibo.com/detail/5382448571222302">【M085】</a><br>
+• <b>伊朗捣毁摩萨德武器走私网络逮捕18人</b>：据伊朗伊斯兰共和国广播电视台12月31日报道，伊朗情报部门捣毁一个与以色列摩萨德有关联的武器走私网络，逮捕全部18名成员。报道称该网络受摩萨德和美国中情局指使，企图从伊拉克向伊朗境内运送大量武器。 <a href="https://wx.tech-melon.top/283147">【M019】</a> <a href="https://wx.tech-melon.top/43fab0">【M083】</a><br>
+• <b>印控克什米尔雪崩已致超65人死亡</b>：据印度媒体12月31日报道，印度国务部长辛格表示，印控克什米尔北部本迪博拉地区大规模雪崩已致超过65人死亡，一村庄被掩埋。当地人员步行寻找信号才报告灾情，直升机救援恐引发新雪崩，救援难度巨大。 <a href="https://wx.tech-melon.top/621c82">【M120】</a> <a href="https://weibo.com/detail/5382307754286528">【M125】</a> <a href="https://wx.tech-melon.top/67b22e">【M132】</a><br>
+• <b>美国弗吉尼亚州遭网络攻击进入紧急状态</b>：12月31日，美国弗吉尼亚州社会服务部门和野生动物管理部门遭网络攻击，州长斯潘伯格签署行政命令宣布全州进入紧急状态。弗吉尼亚成为12月第五个因网络攻击宣布进入紧急状态的州，此前已有另外四州采取同样措施。 <a href="https://weibo.com/detail/5382455050898799">【M077】</a> <a href="https://weibo.com/detail/5382432509657815">【M089】</a><br>
+<br>
+<b>🏛️ 国内政经</b><br>
+• <b>习近平发表二〇二七年新年贺词</b>：12月31日，习近平通过中央广播电视总台和互联网发表二〇二七年新年贺词，称2026年“十五五”开局良好，并宣布2027年将召开党的二十一大。贺词提到国内生产总值预计约148万亿元，展现经济顶压前行的韧性。 <a href="https://weibo.com/detail/5382282103756709">【M060】</a> <a href="https://weibo.com/detail/5382282107425020">【M061】</a> <a href="https://weibo.com/detail/5382304988135720">【M131】</a><br>
+• <b>国产大飞机C919累计载客突破5000万人次</b>：国产商用飞机C909和C919累计载客突破5000万人次。C919首执飞国际商业航线，载客量从零突破千万；C909迎来商业运营十周年。三大航司累计开通C919航线70余条、通航30城，全球首架空地互联C919也已首航。 <a href="https://weibo.com/detail/5382285383175515">【M013】</a><br>
+• <b>2026年中国航天发射99次创历史新高</b>：12月27日捷龙三号在山东海阳附近海域发射吉利星座07组卫星，2026年中国航天发射任务收官，全年发射99次创历史新高。同年长征十号与梦舟首飞试验告捷，朱雀三号首次实现火箭陆地回收。 <a href="https://wx.tech-melon.top/a348ef">【M169】</a> <a href="https://weibo.com/detail/5382323236243314">【M010】</a><br>
+• <b>孟加拉国签约采购歼-10CE战机</b>：12月24日，孟加拉国三军公共关系局宣布签署从中国采购歼-10CE多用途战机的协议。12月31日国防部例行记者会上，发言人张晓刚回应称，中方在军品出口方面一贯坚持慎重、负责的态度，愿与友好国家分享装备建设成果。 <a href="https://wx.tech-melon.top/7a5c50">【M128】</a> <a href="https://wx.tech-melon.top/5ad8bc">【M145】</a><br>
+<br>
+<b>🚀 科技商业</b><br>
+• <b>马斯克发布Grok5 Beta大模型</b>：马斯克旗下SpaceX SuperIntelligence推出Grok5 Beta，面向编程、工程和知识工作，参数规模1.8万亿，以22万张GPU训练11天。第三方综合智能指数从Grok 4.7的34分升至60分，重回第一梯队。 <a href="https://wx.tech-melon.top/90963e">【M003】</a> <a href="https://weibo.com/detail/5382446428455646">【M024】</a><br>
+• <b>特斯拉发布Optimus Gen3机器人视频</b>：特斯拉12月31日发布Optimus Gen3首段两分半视频，两台机器人在草地上一对一踢足球，会跑动、带球、防守和穿裆过人，还合力抬起三人沙发。特斯拉强调全程自主完成，无遥控，仅靠机载摄像头和AI芯片。 <a href="https://weibo.com/detail/5382410276438061">【M007】</a><br>
+• <b>研究人员警告3.5亿部iPhone面临安全威胁</b>：12月31日，移动安全公司iVerify与浏览器安全公司Report URI研究人员警告，黑客正加紧开发名为d0wnp0ur的漏洞利用工具包，可能窃取网络流量数据，绕过密码、短信验证码乃至安全密钥，威胁全球3.5亿部iPhone。 <a href="https://weibo.com/detail/5382448225453082">【M023】</a> <a href="https://weibo.com/detail/5382446243382310">【M025】</a><br>
+• <b>全球最大AI算力超级单体在乌兰察布投产</b>：全球最大AI算力超级单体在内蒙古乌兰察布投产，园区规划容量超过2GW。当地风大天冷，如今风用于发电、冷用于降温，100多个数据中心项目集聚，使乌兰察布成为国家“东数西算”重要节点。 <a href="https://weibo.com/detail/5382295188933600">【M052】</a> <a href="https://weibo.com/detail/5382299328713072">【M141】</a><br>
+• <b>华为昇腾适配DeepSeek推理提速</b>：华为官宣昇腾Atlas 650E深度适配DeepSeek-V4.1-Flash，在双机16卡架构下单卡纯解码吞吐突破5000 tokens/s，较旧版本吞吐最高提升81.4%，显示国产算力与国产大模型协同优化取得进展。 <a href="https://weibo.com/detail/5382331193363328">【M103】</a><br>
+• <b>Anthropic因设备检测程序遭付费用户起诉</b>：因Claude桌面应用内置设备检测程序，两名付费用户向美国加州北区联邦地区法院起诉Anthropic，并寻求代表全美其他符合条件的用户。公司已叫停相关测试并着手删除数据，但围绕用户隐私及订阅权益的争议已延伸至法庭。 <a href="https://weibo.com/detail/5382298792886542">【M142】</a> <a href="https://weibo.com/detail/5382297621629432">【M144】</a> <a href="https://weibo.com/detail/5382295864484293">【M146】</a><br>
+• <b>高端光模块出口同比增长超百倍</b>：2026年AI算力硬件成为我国外贸增长新动能，集成电路、液冷设备、高端光模块出口亮眼。武汉龙头企业800G及以上高端光模块出口同比增长超百倍，海外采购转向整机柜系统化模式。 <a href="https://weibo.com/detail/5382294383627981">【M148】</a><br>
+<br>
+<b>📈 财经市场</b><br>
+• <b>美伊局势担忧推动油价金价大涨</b>：因市场担忧美国对伊朗发动新一轮军事打击，12月31日国际油价显著走高：纽约2月轻质原油报每桶80.87美元，涨5.91%；伦敦3月布伦特原油报90.33美元，涨7.13%。金价、银价同步大涨。 <a href="https://weibo.com/detail/5382452461962558">【M020】</a><br>
+• <b>英伟达市值三个月蒸发约2.5万亿美元</b>：不到三个月，英伟达市值较历史峰值蒸发约2.5万亿美元，从年初全美第一滑落至第四。另有数据显示其2026年股价下跌28%，市值蒸发1.3万亿美元。历史数据显示，遭遇类似重挫的企业多数在次年迎来反弹。 <a href="https://wx.tech-melon.top/291f63">【M011】</a> <a href="https://weibo.com/detail/5382414744420925">【M093】</a><br>
+• <b>苹果接受三星内存涨价30%</b>：据韩国《首尔经济日报》12月30日报道，面对AI浪潮引发的内存芯片供应紧张和价格暴涨，苹果接受三星内存涨价30%。长期凭借采购规模掌握议价权的苹果，在AI内存荒下不得不作出让步。 <a href="https://wx.tech-melon.top/3a327c">【M014】</a><br>
+• <b>SK海力士斥资近500亿抢购光刻机</b>：12月30日，韩国存储芯片巨头SK海力士披露，计划斥资约65.3亿欧元（近500亿元人民币）采购先进半导体制造设备。随着AI产业升温，SK海力士、三星、美光等存储厂商纷纷加大资本投入，争相锁定光刻机等设备。 <a href="https://weibo.com/detail/5382457869992813">【M018】</a><br>
+• <b>比亚迪电子执行董事江向荣被刑拘</b>：12月31日，港股比亚迪电子公告称，董事会于12月30日获悉执行董事江向荣被公安机关刑事拘留，有关部门正在调查。董事会当日决议即时暂停其作为执行董事及提名、战略与可持续发展委员会成员的全部职务与权力。 <a href="https://wx.tech-melon.top/6ba33b">【M021】</a> <a href="https://wx.tech-melon.top/4ead1e">【M038】</a> <a href="https://weibo.com/detail/5382309404744024">【M043】</a><br>
+<br>
+<b>💡 社会民生</b><br>
+• <b>古生物学家张弥曼院士逝世</b>：中国科学院院士、瑞典皇家科学院外籍院士、古鱼类学中国学派奠基人张弥曼，于2026年12月31日7时04分因病在北京逝世，享年90岁。她曾任中科院古脊椎动物与古人类研究所所长。 <a href="https://weibo.com/detail/5382314362407980">【M001】</a> <a href="https://wx.tech-melon.top/f7462d">【M002】</a><br>
+• <b>淄博夫妻将整车3800斤苹果送给摆摊女孩</b>：据大众日报报道，淄博孟大哥夫妇运苹果路过山西，偶遇25岁女孩摆摊，得知她因父母重病摆摊凑医药费，便将整车3800斤苹果全部送给她。孟大哥说“我们山东人都热心肠”。 <a href="https://wx.tech-melon.top/4cb512">【M033】</a><br>
+• <b>八旬老人迷上AI男星确诊钟情妄想</b>：年过八旬、离异多年的王大妈迷上刷短视频，认定屏幕里的AI男星看上了自己，家人提醒是假的也不听，还一度失联独自跑到外地寻找“大明星”。家人带其就医后，她被确诊为钟情妄想。 <a href="https://weibo.com/detail/5382298610698210">【M049】</a><br>
+<br>
+<b>🎬 文化体育</b><br>
+• <b>勇士交易追梦格林并宣布退役其球衣</b>：奇才将浓眉交易至勇士，换回追梦格林、波尔津吉斯、摩西·穆迪和一个2032年首轮签。勇士老板拉科布宣布追梦的23号球衣将在勇士退役，官方称其为四届总冠军得主和球队一代传奇。 <a href="https://weibo.com/detail/5382449568941035">【M022】</a> <a href="https://weibo.com/detail/5382452963182224">【M080】</a> <a href="https://weibo.com/detail/5382452011074962">【M081】</a><br>
+• <b>香港维港跨年烟花汇演举行</b>：香港跨年倒数活动在维多利亚港举行，2027年1月1日零时，15分钟烟花汇演点亮夜空，在横跨1.3公里的维港天际线前铺展。“孔雀开屏”烟花首次亮相，海天相接，流光溢彩。 <a href="https://weibo.com/detail/5382336808224773">【M100】</a><br>
+<br>
+<b>🔥 重点关注</b><br>
+
+<div style="display:flex;gap:12px;align-items:flex-start;margin:10px 0;padding:12px;background:var(--card);border:1px solid var(--border);border-radius:10px">
+  <img src="https://weibo.tech-melon.top/proxy/image?url=https%3A//wx4.sinaimg.cn/wap360/002jYBzDly1ikka34mzunj60j60as40002.jpg" style="width:140px;height:95px;object-fit:cover;border-radius:6px;flex-shrink:0" loading="lazy">
+  <div style="flex:1;font-size:14px;line-height:1.6">一、🔥 <b>习近平发表二〇二七年新年贺词</b>：贺词披露<b>2026年</b>国内生产总值预计约<b>148万</b>亿元，并明确<b>2027年</b>召开党的二十一大，为“十五五”开局定调。 <a href="https://weibo.com/detail/5382282103756709">【M060】</a> <a href="https://weibo.com/detail/5382282107425020">【M061】</a> <a href="https://weibo.com/detail/5382304988135720">【M131】</a></div>
+</div>
+<div style="display:flex;gap:12px;align-items:flex-start;margin:10px 0;padding:12px;background:var(--card);border:1px solid var(--border);border-radius:10px">
+  <img src="https://weibo.tech-melon.top/proxy/image?url=https%3A//p9-pc-sign.douyinpic.com/obj/tos-cn-i-dy/5ff2049f408241a9bd276475712b8f8c%3Flk3s%3D138a59ce%26x-expires%3D1799967600%26x-signature%3DdRI9ELupR5c4q7bs52loX5h7E%252BA%253D%26from%3D327834062_large%26s%3DPackSourceEnum_PUBLISH%26se%3Dfalse%26sc%3Ddynamic_cover%26biz_tag%3Dpcweb_cover%26l%3D202701010751076191D0366047ED7D652D" style="width:140px;height:95px;object-fit:cover;border-radius:6px;flex-shrink:0" loading="lazy">
+  <div style="flex:1;font-size:14px;line-height:1.6">二、🚨 <b>特朗普考虑重启对伊朗军事打击</b>：美国家安全委员会<b>12月</b><b>30日</b>在海湖庄园讨论对伊措施，特朗普次日称尚未决定，但美官员称未来数日行动仍在考虑中。 <a href="https://www.douyin.com/video/7725619695251918143">【M004】</a> <a href="https://weibo.com/detail/5382369047478345">【M008】</a> <a href="https://weibo.com/detail/5382301233709805">【M047】</a></div>
+</div>
+<div style="display:flex;gap:12px;align-items:flex-start;margin:10px 0;padding:12px;background:var(--card);border:1px solid var(--border);border-radius:10px">
+  <img src="https://weibo.tech-melon.top/proxy/image?url=https%3A//mmbiz.qpic.cn/sz_mmbiz_jpg/5L8bhP5dIqGO7J9H5QUDgRy2QCHJexRcD6pNk7cNB7q3KwXJmX62gIRoDicRq0jt37NnDt305PbrVfib4WibSIIqeGFM7ghKeL7Umvl7rUOVQw/0%3Fwx_fmt%3Djpeg" style="width:140px;height:95px;object-fit:cover;border-radius:6px;flex-shrink:0" loading="lazy">
+  <div style="flex:1;font-size:14px;line-height:1.6">三、🎯 <b>马斯克发布Grok5 Beta大模型</b>：Grok5 Beta参数<b>1.8万</b>亿、训练数据<b>100万</b>亿，综合智能指数60分，仍低于Claude Opus 5.6的65分和GPT-6。 <a href="https://wx.tech-melon.top/90963e">【M003】</a> <a href="https://weibo.com/detail/5382446428455646">【M024】</a></div>
+</div>
+<div style="display:flex;gap:12px;align-items:flex-start;margin:10px 0;padding:12px;background:var(--card);border:1px solid var(--border);border-radius:10px">
+  <img src="https://weibo.tech-melon.top/proxy/image?url=https%3A//wx4.sinaimg.cn/wap360/002sRokily1ikkv8ayo1hj60rs0rswhc02.jpg" style="width:140px;height:95px;object-fit:cover;border-radius:6px;flex-shrink:0" loading="lazy">
+  <div style="flex:1;font-size:14px;line-height:1.6">四、📌 <b>美伊局势担忧推动油价金价大涨</b>：纽约<b>2月</b>轻质原油收报<b>80.87美元</b>、涨<b>5.91%</b>，伦敦<b>3月</b>布伦特原油收报<b>90.33美元</b>、涨<b>7.13%</b>，金价银价同步走高。 <a href="https://weibo.com/detail/5382452461962558">【M020】</a></div>
+</div><br>
+────────────────────<br>
+<br>
+<b>📊 技术瓜实时监控</b>：<a href="https://weibo.tech-melon.top/">点击访问</a><br>
+<b>💬 交流群</b>：<a href="https://t.me/addlist/gAowuV_p-6g3NDE1">点击加入</a><br>
+<b>🌐 网页版</b>：<a href="https://news.jishugua.top/">点击阅读</a></div>
+</div>
+
+<div class="pagination">
+  <a href="/archive/2026-12-31-evening.html">← 上一篇</a>
+  <a class="archive-btn" href="/archive.html">📚 归档</a>
+  <span class="disabled">下一篇 →</span>
+</div>
+    
+<footer>
+  <p>
+    <a href="https://x.com/0xTechMelon" target="_blank">𝕏 @0xTechMelon</a>
+    &nbsp;·&nbsp;
+    <a href="https://weibo.tech-melon.top/" target="_blank">实时监控</a>
+    &nbsp;·&nbsp;
+    <a href="https://t.me/addlist/gAowuV_p-6g3NDE1" target="_blank">交流群</a>
+    &nbsp;·&nbsp;
+    <a href="/archive.html">往期归档</a>
+    &nbsp;·&nbsp;
+    <a href="https://github.com/Tech-Melon/news-report-site" target="_blank">GitHub</a>
+  </p>
+  <p style="margin-top:6px">© 2027 技术瓜新闻播报</p>
+</footer>
+
+  </div>
+  <script>
+    function toggleTheme() {
+      var html = document.documentElement;
+      var current = html.getAttribute('data-theme');
+      var next = current === 'dark' ? 'light' : 'dark';
+      html.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+      document.getElementById('theme-toggle').textContent = next === 'dark' ? '🌙' : '☀️';
+    }
+    // 初始化按钮图标
+    (function() {
+      var t = localStorage.getItem('theme') || 'dark';
+      var btn = document.getElementById('theme-toggle');
+      if (btn) btn.textContent = t === 'dark' ? '🌙' : '☀️';
+    })();
+  </script>
+</body>
+</html>
