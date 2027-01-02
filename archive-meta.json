@@ -5510,5 +5510,13 @@
     "badge": "晚报",
     "slug": "2027-01-01-evening.html",
     "has_audio": true
+  },
+  {
+    "url": "/archive/2027-01-02-morning.html",
+    "title": "2027年01月02日 🌅 早报",
+    "date": "2027-01-02T08:10:52.619392",
+    "badge": "早报",
+    "slug": "2027-01-02-morning.html",
+    "has_audio": true
   }
 ]
